@@ -1,7 +1,29 @@
-# AI総研 Workflows
+<p align="center">
+  <a href="https://ai-souken.com/">
+    <img src="https://ai-souken.com/logo.png" alt="AI総合研究所" width="200">
+  </a>
+</p>
 
-AI総研で開発・共有する業務自動化ワークフロー集です。
-AIツールごとにディレクトリを分けて管理しています。
+<h1 align="center">AI総研 Workflows</h1>
+
+<p align="center">
+  <strong>AI総合研究所</strong> が提供する Claude Code Skills・ガイド・業務自動化ワークフロー集
+</p>
+
+<p align="center">
+  <a href="https://creativecommons.org/licenses/by-nc/4.0/"><img src="https://img.shields.io/badge/license-CC%20BY--NC%204.0-blue.svg" alt="License: CC BY-NC 4.0"></a>
+  <a href="https://ai-souken.com/"><img src="https://img.shields.io/badge/by-AI%E7%B7%8F%E5%90%88%E7%A0%94%E7%A9%B6%E6%89%80-ff6600.svg" alt="by AI総合研究所"></a>
+</p>
+
+---
+
+## AI総合研究所について
+
+[AI総合研究所](https://ai-souken.com/) は、企業のAI導入・DX推進を支援するプロフェッショナル集団です。本リポジトリでは、日々の業務で培ったAI活用ノウハウをオープンソースとして公開しています。
+
+> **商用利用をご検討の方へ**: 本リポジトリは非商用ライセンス（CC BY-NC 4.0）で公開しています。商用利用をご希望の場合は [AI総合研究所](https://ai-souken.com/) までお問い合わせください。
+
+---
 
 ## コンテンツ
 
@@ -49,10 +71,15 @@ PRを歓迎します。詳しくは [CONTRIBUTING.md](CONTRIBUTING.md) をご覧
 
 ## ライセンス
 
-MIT License
+[![License: CC BY-NC 4.0](https://licensebuttons.net/l/by-nc/4.0/88x31.png)](https://creativecommons.org/licenses/by-nc/4.0/)
+
+本リポジトリは [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) ライセンスの下で公開されています。
+
+- **個人利用・教育目的**: 自由にご利用いただけます（クレジット表示必須）
+- **商用利用**: [AI総合研究所](https://ai-souken.com/) までお問い合わせください
 
 ## リンク
 
-- [AI総研](https://ai-souken.com/)
+- [AI総合研究所](https://ai-souken.com/) — 企業のAI導入・DX推進を支援
 - [Claude Code 公式ドキュメント](https://docs.anthropic.com/en/docs/claude-code)
 - [Anthropic Skills 公式リポジトリ](https://github.com/anthropics/skills)
