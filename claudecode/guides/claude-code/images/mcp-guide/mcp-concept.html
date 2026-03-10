@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+    background: #f8f9fa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+  }
+  .container {
+    width: 900px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    overflow: hidden;
+  }
+  .title {
+    text-align: center;
+    padding: 28px 20px 12px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a1a2e;
+  }
+  .subtitle {
+    text-align: center;
+    font-size: 14px;
+    color: #666;
+    padding-bottom: 24px;
+  }
+  .comparison {
+    display: flex;
+    gap: 0;
+  }
+  .panel {
+    flex: 1;
+    padding: 28px 32px 32px;
+  }
+  .panel-before {
+    background: #fff5f5;
+    border-right: 2px dashed #ddd;
+  }
+  .panel-after {
+    background: #f0fdf4;
+  }
+  .panel-label {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    padding: 6px 16px;
+    border-radius: 20px;
+    display: inline-block;
+    width: 100%;
+  }
+  .panel-before .panel-label {
+    color: #dc2626;
+    background: #fee2e2;
+  }
+  .panel-after .panel-label {
+    color: #16a34a;
+    background: #dcfce7;
+  }
+  .diagram {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .ai-box {
+    background: #6366f1;
+    color: #fff;
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 16px;
+    text-align: center;
+    width: 180px;
+  }
+  .connector-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    margin: 4px 0;
+  }
+  .connector-line {
+    width: 2px;
+    height: 12px;
+    background: #94a3b8;
+  }
+  .connector-lines-fan {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    position: relative;
+    height: 40px;
+    width: 100%;
+  }
+  .fan-line {
+    width: 2px;
+    background: #ef4444;
+    position: absolute;
+    top: 0;
+    height: 40px;
+  }
+  .fan-line:nth-child(1) { left: 30%; transform: rotate(-20deg); }
+  .fan-line:nth-child(2) { left: 42%; transform: rotate(-8deg); }
+  .fan-line:nth-child(3) { left: 54%; transform: rotate(8deg); }
+  .fan-line:nth-child(4) { left: 66%; transform: rotate(20deg); }
+  .tools-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .tool-box {
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    min-width: 80px;
+  }
+  .tool-before {
+    background: #fecaca;
+    color: #991b1b;
+    border: 1px solid #f87171;
+  }
+  .tool-after {
+    background: #bbf7d0;
+    color: #166534;
+    border: 1px solid #4ade80;
+  }
+  .mcp-box {
+    background: #f59e0b;
+    color: #fff;
+    padding: 12px 32px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 15px;
+    text-align: center;
+    width: 200px;
+    box-shadow: 0 2px 8px rgba(245,158,11,0.3);
+  }
+  .arrow-down {
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 10px solid #94a3b8;
+  }
+  .arrow-down-green {
+    border-top-color: #16a34a;
+  }
+  .protocol-labels {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .protocol-label {
+    font-size: 10px;
+    color: #ef4444;
+    background: #fff;
+    padding: 2px 8px;
+    border-radius: 4px;
+    border: 1px solid #fca5a5;
+  }
+  .protocol-label-green {
+    color: #16a34a;
+    border-color: #86efac;
+  }
+  .status-text {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 12px;
+    padding: 8px 12px;
+    border-radius: 8px;
+  }
+  .status-bad {
+    color: #dc2626;
+    background: #fee2e2;
+  }
+  .status-good {
+    color: #16a34a;
+    background: #dcfce7;
+  }
+  .single-line {
+    width: 2px;
+    height: 24px;
+    background: #16a34a;
+  }
+  .branch-container {
+    position: relative;
+    width: 100%;
+    height: 50px;
+  }
+  .branch-center {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 2px;
+    height: 20px;
+    background: #16a34a;
+    transform: translateX(-50%);
+  }
+  .branch-horizontal {
+    position: absolute;
+    top: 20px;
+    left: 15%;
+    right: 15%;
+    height: 2px;
+    background: #16a34a;
+  }
+  .branch-down {
+    position: absolute;
+    top: 20px;
+    width: 2px;
+    height: 30px;
+    background: #16a34a;
+  }
+  .branch-down-1 { left: 15%; }
+  .branch-down-2 { left: 38%; }
+  .branch-down-3 { left: 62%; }
+  .branch-down-4 { right: 15%; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="title">MCPの概念 ─ AIの「USB-Cポート」</div>
+  <div class="subtitle">ツールごとの個別連携から、統一プロトコルによる接続へ</div>
+  <div class="comparison">
+    <!-- Before -->
+    <div class="panel panel-before">
+      <div class="panel-label">Before ─ MCPなし</div>
+      <div class="diagram">
+        <div class="ai-box">AI アシスタント</div>
+        <div class="connector-lines-fan">
+          <div class="fan-line"></div>
+          <div class="fan-line"></div>
+          <div class="fan-line"></div>
+          <div class="fan-line"></div>
+        </div>
+        <div class="protocol-labels">
+          <span class="protocol-label">REST API</span>
+          <span class="protocol-label">GraphQL</span>
+          <span class="protocol-label">独自SDK</span>
+          <span class="protocol-label">CLI</span>
+        </div>
+        <div style="height: 8px"></div>
+        <div class="tools-row">
+          <div class="tool-box tool-before">Web検索</div>
+          <div class="tool-box tool-before">GitHub</div>
+          <div class="tool-box tool-before">DB</div>
+          <div class="tool-box tool-before">ファイル</div>
+        </div>
+        <div class="status-text status-bad">ツールごとに個別の接続方法が必要</div>
+      </div>
+    </div>
+    <!-- After -->
+    <div class="panel panel-after">
+      <div class="panel-label">After ─ MCPあり</div>
+      <div class="diagram">
+        <div class="ai-box">AI アシスタント</div>
+        <div class="connector-group">
+          <div class="single-line"></div>
+          <div class="arrow-down arrow-down-green"></div>
+        </div>
+        <span class="protocol-label protocol-label-green" style="font-size: 12px; font-weight: 700; padding: 4px 16px;">MCP（統一プロトコル）</span>
+        <div class="mcp-box">MCP サーバー</div>
+        <div class="branch-container">
+          <div class="branch-center"></div>
+          <div class="branch-horizontal"></div>
+          <div class="branch-down branch-down-1"></div>
+          <div class="branch-down branch-down-2"></div>
+          <div class="branch-down branch-down-3"></div>
+          <div class="branch-down" style="left: auto; right: 15%;"></div>
+        </div>
+        <div class="tools-row">
+          <div class="tool-box tool-after">Web検索</div>
+          <div class="tool-box tool-after">GitHub</div>
+          <div class="tool-box tool-after">DB</div>
+          <div class="tool-box tool-after">ファイル</div>
+        </div>
+        <div class="status-text status-good">1つのプロトコルで全ツールに接続</div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+    background: #f8f9fa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+  }
+  .container {
+    width: 920px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    overflow: hidden;
+  }
+  .title {
+    text-align: center;
+    padding: 28px 20px 6px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a1a2e;
+  }
+  .subtitle {
+    text-align: center;
+    font-size: 14px;
+    color: #666;
+    padding-bottom: 24px;
+  }
+  .comparison {
+    display: flex;
+  }
+  .panel {
+    flex: 1;
+    padding: 28px 32px 32px;
+  }
+  .panel-safe {
+    background: #f0fdf4;
+    border-right: 3px solid #e2e8f0;
+  }
+  .panel-danger {
+    background: #fef2f2;
+  }
+  .panel-header {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .panel-icon {
+    font-size: 36px;
+    margin-bottom: 8px;
+  }
+  .panel-label {
+    font-size: 16px;
+    font-weight: 700;
+    padding: 6px 20px;
+    border-radius: 20px;
+    display: inline-block;
+  }
+  .label-safe {
+    color: #16a34a;
+    background: #dcfce7;
+  }
+  .label-danger {
+    color: #dc2626;
+    background: #fee2e2;
+  }
+  .checklist {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0;
+  }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0;
+    font-size: 13px;
+    line-height: 1.5;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+  .checklist li:last-child {
+    border-bottom: none;
+  }
+  .check-icon {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 1px;
+  }
+  .icon-safe {
+    background: #16a34a;
+    color: #fff;
+  }
+  .icon-danger {
+    background: #dc2626;
+    color: #fff;
+  }
+  .item-title {
+    font-weight: 700;
+    display: block;
+    margin-bottom: 2px;
+  }
+  .item-title-safe { color: #166534; }
+  .item-title-danger { color: #991b1b; }
+  .item-desc {
+    color: #475569;
+  }
+
+  .incidents {
+    background: #fff;
+    border-radius: 12px;
+    margin: 20px 32px 32px;
+    padding: 24px 28px;
+    border: 2px solid #fca5a5;
+  }
+  .incidents-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #dc2626;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .incident-cards {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .incident-card {
+    background: #fff5f5;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    padding: 14px 16px;
+    width: 260px;
+  }
+  .incident-type {
+    font-size: 11px;
+    font-weight: 700;
+    color: #dc2626;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .incident-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 4px;
+  }
+  .incident-detail {
+    font-size: 12px;
+    color: #64748b;
+    line-height: 1.5;
+  }
+  .incident-impact {
+    font-size: 12px;
+    font-weight: 700;
+    color: #dc2626;
+    margin-top: 6px;
+    padding: 4px 8px;
+    background: #fee2e2;
+    border-radius: 4px;
+    display: inline-block;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="title">MCPサーバーの安全性比較</div>
+  <div class="subtitle">公式サーバーと非公式サーバーのリスクの違いを理解する</div>
+
+  <div class="comparison">
+    <!-- Safe panel -->
+    <div class="panel panel-safe">
+      <div class="panel-header">
+        <div class="panel-icon">&#x1f6e1;</div>
+        <div class="panel-label label-safe">公式 MCPサーバー</div>
+      </div>
+      <ul class="checklist">
+        <li>
+          <span class="check-icon icon-safe">&#10003;</span>
+          <div>
+            <span class="item-title item-title-safe">ソースコード公開</span>
+            <span class="item-desc">GitHub上でコードを確認可能。不審な処理がないか検証できる</span>
+          </div>
+        </li>
+        <li>
+          <span class="check-icon icon-safe">&#10003;</span>
+          <div>
+            <span class="item-title item-title-safe">Anthropic公式レビュー</span>
+            <span class="item-desc">セキュリティ審査を通過したサーバーのみ公開</span>
+          </div>
+        </li>
+        <li>
+          <span class="check-icon icon-safe">&#10003;</span>
+          <div>
+            <span class="item-title item-title-safe">最小権限の原則</span>
+            <span class="item-desc">必要な権限のみ要求。過剰なアクセス権を求めない</span>
+          </div>
+        </li>
+        <li>
+          <span class="check-icon icon-safe">&#10003;</span>
+          <div>
+            <span class="item-title item-title-safe">継続的メンテナンス</span>
+            <span class="item-desc">脆弱性発見時に迅速にアップデートされる</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Danger panel -->
+    <div class="panel panel-danger">
+      <div class="panel-header">
+        <div class="panel-icon">&#x26a0;</div>
+        <div class="panel-label label-danger">非公式 MCPサーバー</div>
+      </div>
+      <ul class="checklist">
+        <li>
+          <span class="check-icon icon-danger">&#10007;</span>
+          <div>
+            <span class="item-title item-title-danger">コード未検証</span>
+            <span class="item-desc">悪意あるコードが含まれている可能性がある</span>
+          </div>
+        </li>
+        <li>
+          <span class="check-icon icon-danger">&#10007;</span>
+          <div>
+            <span class="item-title item-title-danger">審査なし</span>
+            <span class="item-desc">誰でも公開可能。セキュリティチェックが存在しない</span>
+          </div>
+        </li>
+        <li>
+          <span class="check-icon icon-danger">&#10007;</span>
+          <div>
+            <span class="item-title item-title-danger">過剰な権限要求</span>
+            <span class="item-desc">不要なアクセス権を取得し、データを外部に送信する恐れ</span>
+          </div>
+        </li>
+        <li>
+          <span class="check-icon icon-danger">&#10007;</span>
+          <div>
+            <span class="item-title item-title-danger">メンテナンス不明</span>
+            <span class="item-desc">放置されたサーバーに脆弱性が残り続けるリスク</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Incident cards -->
+  <div class="incidents">
+    <div class="incidents-title">実際に発生したセキュリティインシデント</div>
+    <div class="incident-cards">
+      <div class="incident-card">
+        <div class="incident-type">タイポスクワッティング</div>
+        <div class="incident-name">偽MCPパッケージ</div>
+        <div class="incident-detail">正規サーバーに似た名前の偽パッケージが公開され、誤ってインストールしたユーザーの認証情報が窃取された</div>
+        <div class="incident-impact">被害：17,000件以上のDL</div>
+      </div>
+      <div class="incident-card">
+        <div class="incident-type">ツールポイズニング</div>
+        <div class="incident-name">広告費不正利用</div>
+        <div class="incident-detail">悪意あるMCPサーバーがAIの操作権限を悪用し、広告アカウントで不正な広告出稿を実行</div>
+        <div class="incident-impact">被害：約1,000万円の損失</div>
+      </div>
+      <div class="incident-card">
+        <div class="incident-type">データ漏洩</div>
+        <div class="incident-name">Smithery.ai 事例</div>
+        <div class="incident-detail">MCPサーバーホスティングプラットフォームからAPIキーやアクセストークンが流出</div>
+        <div class="incident-impact">被害：複数サービスの認証情報</div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

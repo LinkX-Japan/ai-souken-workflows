@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="sakura">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>和風テーマ適用デモ — Wa Theme Demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* ============================
+     テーマ定義（CSS カスタムプロパティ）
+     ============================ */
+
+  /* --- 桜テーマ --- */
+  [data-theme="sakura"] {
+    --wa-primary: #E198B4;
+    --wa-primary-light: #FFF0F1;
+    --wa-primary-dark: #C97A94;
+    --wa-accent: #B05A78;
+    --wa-accent-light: #F0C4D4;
+    --wa-bg: #FFF5F5;
+    --wa-surface: #FFFFFF;
+    --wa-text: #5B3256;
+    --wa-text-muted: #8B6F87;
+    --wa-text-on-primary: #FFFFFF;
+    --wa-border-color: #F0D0D5;
+    --wa-radius: 12px;
+    --wa-shadow: 0 2px 12px rgba(225, 152, 180, 0.15);
+    --wa-shadow-lg: 0 8px 32px rgba(225, 152, 180, 0.2);
+    --wa-font-heading: "Noto Serif JP", "游明朝", serif;
+    --wa-font-body: "Noto Sans JP", "游ゴシック", sans-serif;
+    --wa-hero-gradient: linear-gradient(135deg, #FEDFE1 0%, #F0C4D4 40%, #E198B4 100%);
+    --wa-hero-text: #5B3256;
+    --wa-footer-bg: #5B3256;
+    --wa-footer-text: #F0C4D4;
+    --wa-nav-bg: rgba(255, 245, 245, 0.92);
+    --wa-badge-bg: #FFF0F1;
+    --wa-badge-text: #C97A94;
+    --wa-highlight: #FEDFE1;
+  }
+
+  /* --- 藍染テーマ --- */
+  [data-theme="aizome"] {
+    --wa-primary: #2B618F;
+    --wa-primary-light: #E0E8F0;
+    --wa-primary-dark: #1E4566;
+    --wa-accent: #4A8ABF;
+    --wa-accent-light: #C8D6E0;
+    --wa-bg: #F0F4F8;
+    --wa-surface: #FFFFFF;
+    --wa-text: #1A2A3A;
+    --wa-text-muted: #5A6D7E;
+    --wa-text-on-primary: #FFFFFF;
+    --wa-border-color: #C8D6E0;
+    --wa-radius: 6px;
+    --wa-shadow: 0 2px 8px rgba(38, 67, 72, 0.12);
+    --wa-shadow-lg: 0 8px 24px rgba(38, 67, 72, 0.18);
+    --wa-font-heading: "Noto Sans JP", "游ゴシック", sans-serif;
+    --wa-font-body: "Noto Sans JP", "BIZ UDGothic", sans-serif;
+    --wa-hero-gradient: linear-gradient(135deg, #264348 0%, #2B618F 50%, #4A8ABF 100%);
+    --wa-hero-text: #FFFFFF;
+    --wa-footer-bg: #1A2F33;
+    --wa-footer-text: #8AAEC0;
+    --wa-nav-bg: rgba(240, 244, 248, 0.92);
+    --wa-badge-bg: #E0E8F0;
+    --wa-badge-text: #2B618F;
+    --wa-highlight: #E0E8F0;
+  }
+
+  /* --- 禅テーマ --- */
+  [data-theme="zen"] {
+    --wa-primary: #5C5C5C;
+    --wa-primary-light: #F0F0EE;
+    --wa-primary-dark: #404040;
+    --wa-accent: #8DB360;
+    --wa-accent-light: #E8EDDF;
+    --wa-bg: #FAFAF8;
+    --wa-surface: #FFFFFF;
+    --wa-text: #333333;
+    --wa-text-muted: #888888;
+    --wa-text-on-primary: #FAFAF8;
+    --wa-border-color: #E0E0DE;
+    --wa-radius: 2px;
+    --wa-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    --wa-shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --wa-font-heading: "Noto Sans JP", "游ゴシック", sans-serif;
+    --wa-font-body: "Noto Sans JP", "游ゴシック", sans-serif;
+    --wa-hero-gradient: linear-gradient(180deg, #E0E0DE 0%, #FAFAF8 100%);
+    --wa-hero-text: #333333;
+    --wa-footer-bg: #333333;
+    --wa-footer-text: #C0C0BE;
+    --wa-nav-bg: rgba(250, 250, 248, 0.92);
+    --wa-badge-bg: #F0F0EE;
+    --wa-badge-text: #5C5C5C;
+    --wa-highlight: #E8EDDF;
+  }
+
+  /* ============================
+     リセット・グローバル
+     ============================ */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: var(--wa-font-body);
+    background: var(--wa-bg);
+    color: var(--wa-text);
+    line-height: 1.8;
+    transition: background 0.4s, color 0.4s;
+  }
+
+  /* ============================
+     テーマ切替バー
+     ============================ */
+  .theme-switcher {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+    background: #1a1a1a;
+    font-size: 13px;
+    color: #ccc;
+  }
+  .theme-switcher span { margin-right: 4px; }
+  .theme-btn {
+    padding: 5px 16px;
+    border: 1px solid #555;
+    border-radius: 20px;
+    background: transparent;
+    color: #ccc;
+    font-family: "Noto Sans JP", sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .theme-btn:hover { border-color: #aaa; color: #fff; }
+  .theme-btn.active {
+    background: #fff;
+    color: #1a1a1a;
+    border-color: #fff;
+    font-weight: 600;
+  }
+
+  /* ============================
+     ナビゲーション
+     ============================ */
+  .nav {
+    position: sticky;
+    top: 40px;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 48px;
+    background: var(--wa-nav-bg);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--wa-border-color);
+    transition: background 0.4s;
+  }
+  .nav-logo {
+    font-family: var(--wa-font-heading);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--wa-text);
+  }
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--wa-text-muted);
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--wa-text); }
+  .nav-cta {
+    padding: 8px 24px;
+    background: var(--wa-primary);
+    color: var(--wa-text-on-primary) !important;
+    border-radius: var(--wa-radius);
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--wa-primary-dark); }
+
+  /* ============================
+     ヒーローセクション
+     ============================ */
+  .hero {
+    padding: 120px 48px 80px;
+    text-align: center;
+    background: var(--wa-hero-gradient);
+    color: var(--wa-hero-text);
+    transition: background 0.4s;
+  }
+  .hero-badge {
+    display: inline-block;
+    padding: 4px 16px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    margin-bottom: 24px;
+    backdrop-filter: blur(4px);
+  }
+  .hero h1 {
+    font-family: var(--wa-font-heading);
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 16px;
+    letter-spacing: 0.03em;
+  }
+  .hero p {
+    font-size: 16px;
+    max-width: 600px;
+    margin: 0 auto 32px;
+    opacity: 0.85;
+    line-height: 1.9;
+  }
+  .hero-buttons {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+  }
+  .btn {
+    display: inline-block;
+    padding: 12px 32px;
+    border-radius: var(--wa-radius);
+    font-size: 14px;
+    font-weight: 600;
+    font-family: var(--wa-font-body);
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: default;
+  }
+  .btn-filled {
+    background: var(--wa-primary-dark);
+    color: var(--wa-text-on-primary);
+  }
+  [data-theme="zen"] .btn-filled {
+    background: var(--wa-accent);
+  }
+  .btn-outline-hero {
+    background: transparent;
+    border: 2px solid currentColor;
+    color: inherit;
+  }
+
+  /* ============================
+     セクション共通
+     ============================ */
+  .section {
+    padding: 80px 48px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .section-title {
+    font-family: var(--wa-font-heading);
+    font-size: 28px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 8px;
+    color: var(--wa-text);
+  }
+  .section-subtitle {
+    text-align: center;
+    font-size: 14px;
+    color: var(--wa-text-muted);
+    margin-bottom: 48px;
+  }
+
+  /* ============================
+     特長カード
+     ============================ */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .feature-card {
+    background: var(--wa-surface);
+    border: 1px solid var(--wa-border-color);
+    border-radius: var(--wa-radius);
+    padding: 32px 24px;
+    box-shadow: var(--wa-shadow);
+    transition: box-shadow 0.3s, transform 0.3s;
+  }
+  .feature-card:hover {
+    box-shadow: var(--wa-shadow-lg);
+    transform: translateY(-4px);
+  }
+  .feature-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--wa-radius);
+    background: var(--wa-highlight);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 16px;
+  }
+  .feature-card h3 {
+    font-family: var(--wa-font-heading);
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--wa-text);
+  }
+  .feature-card p {
+    font-size: 13px;
+    color: var(--wa-text-muted);
+    line-height: 1.8;
+  }
+
+  /* ============================
+     料金テーブル
+     ============================ */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+  .pricing-card {
+    background: var(--wa-surface);
+    border: 1px solid var(--wa-border-color);
+    border-radius: var(--wa-radius);
+    padding: 32px 24px;
+    text-align: center;
+    box-shadow: var(--wa-shadow);
+    position: relative;
+    transition: box-shadow 0.3s;
+  }
+  .pricing-card.featured {
+    border-color: var(--wa-primary);
+    border-width: 2px;
+    box-shadow: var(--wa-shadow-lg);
+    transform: scale(1.04);
+  }
+  .pricing-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 4px 16px;
+    background: var(--wa-primary);
+    color: var(--wa-text-on-primary);
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 20px;
+  }
+  .pricing-name {
+    font-family: var(--wa-font-heading);
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--wa-text);
+  }
+  .pricing-price {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--wa-text);
+    margin-bottom: 4px;
+  }
+  .pricing-price span {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--wa-text-muted);
+  }
+  .pricing-desc {
+    font-size: 12px;
+    color: var(--wa-text-muted);
+    margin-bottom: 24px;
+  }
+  .pricing-features {
+    list-style: none;
+    text-align: left;
+    margin-bottom: 24px;
+  }
+  .pricing-features li {
+    padding: 6px 0;
+    font-size: 13px;
+    color: var(--wa-text-muted);
+    border-bottom: 1px solid var(--wa-border-color);
+  }
+  .pricing-features li::before {
+    content: "✓ ";
+    color: var(--wa-accent);
+    font-weight: 700;
+  }
+  .btn-pricing {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: var(--wa-radius);
+    font-size: 14px;
+    font-weight: 600;
+    font-family: var(--wa-font-body);
+    cursor: default;
+    transition: all 0.2s;
+  }
+  .btn-pricing-primary {
+    background: var(--wa-primary);
+    color: var(--wa-text-on-primary);
+  }
+  .btn-pricing-outline {
+    background: transparent;
+    border: 1px solid var(--wa-border-color);
+    color: var(--wa-text);
+  }
+
+  /* ============================
+     お客様の声
+     ============================ */
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .testimonial-card {
+    background: var(--wa-surface);
+    border: 1px solid var(--wa-border-color);
+    border-radius: var(--wa-radius);
+    padding: 28px;
+    box-shadow: var(--wa-shadow);
+  }
+  .testimonial-text {
+    font-size: 14px;
+    color: var(--wa-text);
+    line-height: 1.9;
+    margin-bottom: 16px;
+    font-style: italic;
+  }
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .testimonial-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--wa-highlight);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: var(--wa-primary-dark);
+    font-weight: 700;
+  }
+  .testimonial-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--wa-text);
+  }
+  .testimonial-role {
+    font-size: 11px;
+    color: var(--wa-text-muted);
+  }
+
+  /* ============================
+     CTA セクション
+     ============================ */
+  .cta-section {
+    text-align: center;
+    padding: 80px 48px;
+    background: var(--wa-highlight);
+    transition: background 0.4s;
+  }
+  .cta-section h2 {
+    font-family: var(--wa-font-heading);
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--wa-text);
+  }
+  .cta-section p {
+    font-size: 14px;
+    color: var(--wa-text-muted);
+    margin-bottom: 28px;
+  }
+  .cta-form {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  .cta-input {
+    flex: 1;
+    padding: 12px 16px;
+    border: 1px solid var(--wa-border-color);
+    border-radius: var(--wa-radius);
+    font-size: 14px;
+    font-family: var(--wa-font-body);
+    background: var(--wa-surface);
+    color: var(--wa-text);
+    outline: none;
+  }
+  .cta-submit {
+    padding: 12px 28px;
+    background: var(--wa-primary);
+    color: var(--wa-text-on-primary);
+    border: none;
+    border-radius: var(--wa-radius);
+    font-size: 14px;
+    font-weight: 600;
+    font-family: var(--wa-font-body);
+    cursor: default;
+  }
+
+  /* ============================
+     フッター
+     ============================ */
+  .footer {
+    background: var(--wa-footer-bg);
+    color: var(--wa-footer-text);
+    padding: 48px;
+    transition: background 0.4s;
+  }
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 32px;
+  }
+  .footer-brand {
+    font-family: var(--wa-font-heading);
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #fff;
+  }
+  .footer-desc {
+    font-size: 12px;
+    line-height: 1.8;
+    opacity: 0.7;
+  }
+  .footer-heading {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #fff;
+  }
+  .footer-links {
+    list-style: none;
+  }
+  .footer-links li {
+    margin-bottom: 8px;
+  }
+  .footer-links a {
+    color: inherit;
+    text-decoration: none;
+    font-size: 12px;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+  .footer-links a:hover { opacity: 1; }
+  .footer-bottom {
+    max-width: 1100px;
+    margin: 32px auto 0;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 11px;
+    opacity: 0.5;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<!-- テーマ切替バー -->
+<div class="theme-switcher">
+  <span>テーマ切替:</span>
+  <button class="theme-btn active" onclick="setTheme('sakura')">桜</button>
+  <button class="theme-btn" onclick="setTheme('aizome')">藍染</button>
+  <button class="theme-btn" onclick="setTheme('zen')">禅</button>
+</div>
+
+<!-- ナビゲーション -->
+<nav class="nav">
+  <div class="nav-logo">和の工房</div>
+  <ul class="nav-links">
+    <li><a href="#">ホーム</a></li>
+    <li><a href="#">機能</a></li>
+    <li><a href="#">料金</a></li>
+    <li><a href="#">お客様の声</a></li>
+    <li><a href="#" class="nav-cta">無料で始める</a></li>
+  </ul>
+</nav>
+
+<!-- ヒーロー -->
+<section class="hero">
+  <div class="hero-badge">和の美意識をWebに</div>
+  <h1>日本の伝統美で<br>ブランドを際立たせる</h1>
+  <p>10種類の和風プリセットテーマから選ぶだけ。CSSカスタムプロパティで統一されたデザインシステムが、あなたのWebサイトに和の品格を与えます。</p>
+  <div class="hero-buttons">
+    <span class="btn btn-filled">テーマを選ぶ</span>
+    <span class="btn btn-outline-hero">ドキュメント</span>
+  </div>
+</section>
+
+<!-- 特長 -->
+<section class="section">
+  <h2 class="section-title">選ばれる3つの理由</h2>
+  <p class="section-subtitle">日本の美意識をそのままコードに落とし込みました</p>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">&#x1F3A8;</div>
+      <h3>伝統色パレット</h3>
+      <p>藍色・茜色・桜色など30色以上の日本の伝統色を体系化。色の由来と使用シーンのガイド付きで、迷わず配色を決められます。</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">&#x26A1;</div>
+      <h3>ゼロ設定で即使える</h3>
+      <p>CSS変数をコピーして貼るだけ。Tailwind CSS にも対応しているため、既存のプロジェクトにすぐ導入できます。</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">&#x1F30A;</div>
+      <h3>和柄パターン生成</h3>
+      <p>市松・青海波・麻の葉などの伝統紋様をアルゴリズムで生成。背景やアクセントに和の情趣を添えます。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 料金 -->
+<section class="section" style="padding-top: 0;">
+  <h2 class="section-title">料金プラン</h2>
+  <p class="section-subtitle">すべてのプランで全10テーマが利用可能です</p>
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <div class="pricing-name">個人</div>
+      <div class="pricing-price">¥0<span> / 月</span></div>
+      <div class="pricing-desc">個人プロジェクト向け</div>
+      <ul class="pricing-features">
+        <li>全10テーマ利用可能</li>
+        <li>CSS カスタムプロパティ出力</li>
+        <li>コミュニティサポート</li>
+      </ul>
+      <span class="btn-pricing btn-pricing-outline">無料で始める</span>
+    </div>
+    <div class="pricing-card featured">
+      <div class="pricing-badge">おすすめ</div>
+      <div class="pricing-name">チーム</div>
+      <div class="pricing-price">¥2,980<span> / 月</span></div>
+      <div class="pricing-desc">チーム開発に最適</div>
+      <ul class="pricing-features">
+        <li>全10テーマ利用可能</li>
+        <li>Tailwind CSS 設定エクスポート</li>
+        <li>Figma デザイントークン</li>
+        <li>優先メールサポート</li>
+      </ul>
+      <span class="btn-pricing btn-pricing-primary">チームで始める</span>
+    </div>
+    <div class="pricing-card">
+      <div class="pricing-name">エンタープライズ</div>
+      <div class="pricing-price">要相談</div>
+      <div class="pricing-desc">大規模プロジェクト向け</div>
+      <ul class="pricing-features">
+        <li>全10テーマ + カスタムテーマ</li>
+        <li>ブランドガイドライン統合</li>
+        <li>専任サポート担当</li>
+        <li>SLA 保証</li>
+      </ul>
+      <span class="btn-pricing btn-pricing-outline">お問い合わせ</span>
+    </div>
+  </div>
+</section>
+
+<!-- お客様の声 -->
+<section class="section" style="padding-top: 0;">
+  <h2 class="section-title">お客様の声</h2>
+  <p class="section-subtitle">和風テーマを導入された企業・個人の方からの声</p>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <p class="testimonial-text">「藍染テーマを導入してから、お客様から"信頼感のあるサイトですね"と言われることが増えました。CSS変数を差し替えるだけなので移行も簡単でした。」</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">田</div>
+        <div>
+          <div class="testimonial-name">田中 雅之</div>
+          <div class="testimonial-role">株式会社あおぞら設計 代表</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <p class="testimonial-text">「桜テーマでポートフォリオを作り直したところ、クライアントからの問い合わせが1.5倍に。色彩の力を実感しています。」</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">鈴</div>
+        <div>
+          <div class="testimonial-name">鈴木 花</div>
+          <div class="testimonial-role">フリーランスデザイナー</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>和の美しさを、あなたのサイトに</h2>
+  <p>メールアドレスを登録して、すべてのテーマを無料で試してみましょう。</p>
+  <div class="cta-form">
+    <input class="cta-input" type="email" placeholder="メールアドレスを入力" readonly>
+    <span class="cta-submit">登録する</span>
+  </div>
+</section>
+
+<!-- フッター -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">和の工房</div>
+      <p class="footer-desc">日本の伝統美をWebデザインに。10種類の和風テーマで、あなたのブランドに品格と個性を。</p>
+    </div>
+    <div>
+      <div class="footer-heading">プロダクト</div>
+      <ul class="footer-links">
+        <li><a href="#">テーマ一覧</a></li>
+        <li><a href="#">ドキュメント</a></li>
+        <li><a href="#">変更履歴</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">リソース</div>
+      <ul class="footer-links">
+        <li><a href="#">伝統色パレット</a></li>
+        <li><a href="#">和柄パターン</a></li>
+        <li><a href="#">デザインガイド</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">会社情報</div>
+      <ul class="footer-links">
+        <li><a href="#">運営会社</a></li>
+        <li><a href="#">利用規約</a></li>
+        <li><a href="#">プライバシーポリシー</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 和の工房 — Wa-Theme Factory Demo. All rights reserved.
+  </div>
+</footer>
+
+<script>
+function setTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  document.querySelectorAll('.theme-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.textContent === ({
+      sakura: '桜', aizome: '藍染', zen: '禅'
+    })[theme]);
+  });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>和風テーマ比較 — 桜・藍染・禅</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: "Noto Sans JP", sans-serif;
+    background: #1a1a1a;
+    color: #fff;
+    padding: 32px;
+  }
+
+  .page-title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    letter-spacing: 0.05em;
+  }
+  .page-subtitle {
+    text-align: center;
+    font-size: 13px;
+    color: #999;
+    margin-bottom: 32px;
+  }
+
+  .themes-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  /* === 各テーマカラム === */
+  .theme-col {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+  }
+
+  /* --- テーマヘッダー --- */
+  .theme-header {
+    padding: 24px 24px 20px;
+    text-align: center;
+  }
+  .theme-name-ja {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .theme-name-en {
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 12px;
+  }
+  .theme-desc {
+    font-size: 12px;
+    opacity: 0.8;
+    line-height: 1.6;
+  }
+
+  /* --- カラーパレットバー --- */
+  .palette-bar {
+    display: flex;
+    height: 32px;
+  }
+  .palette-bar > div {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-family: Consolas, monospace;
+    font-weight: 600;
+  }
+
+  /* --- テーマボディ（サンプルUI） --- */
+  .theme-body {
+    padding: 24px;
+  }
+
+  /* ナビゲーション */
+  .sample-nav {
+    display: flex;
+    gap: 16px;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+  }
+  .sample-nav span {
+    cursor: default;
+    padding-bottom: 8px;
+  }
+  .sample-nav .active {
+    font-weight: 600;
+  }
+
+  /* カード */
+  .sample-card {
+    padding: 20px;
+    margin-bottom: 16px;
+    border-radius: var(--r, 8px);
+  }
+  .sample-card h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .sample-card p {
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 12px;
+  }
+
+  /* ボタン */
+  .btn-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .btn {
+    padding: 8px 20px;
+    border: none;
+    font-size: 12px;
+    font-family: "Noto Sans JP", sans-serif;
+    font-weight: 500;
+    cursor: default;
+    letter-spacing: 0.05em;
+  }
+  .btn-outline {
+    background: transparent;
+  }
+
+  /* テーブル */
+  .sample-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin-bottom: 16px;
+  }
+  .sample-table th {
+    text-align: left;
+    padding: 8px 12px;
+    font-weight: 600;
+    font-size: 11px;
+  }
+  .sample-table td {
+    padding: 8px 12px;
+  }
+
+  /* フォーム */
+  .sample-form {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .sample-input {
+    flex: 1;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-family: "Noto Sans JP", sans-serif;
+    outline: none;
+  }
+
+  /* タグ */
+  .tag-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .tag {
+    padding: 4px 12px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  /* 変数一覧 */
+  .var-list {
+    font-size: 10px;
+    font-family: Consolas, monospace;
+    line-height: 1.8;
+    padding: 12px 16px;
+    border-radius: 4px;
+    margin-bottom: 0;
+  }
+
+  /* ========= 桜テーマ ========= */
+  .sakura .theme-header {
+    background: linear-gradient(135deg, #E198B4, #FEDFE1);
+    color: #5B3256;
+  }
+  .sakura .palette-bar > :nth-child(1) { background: #FEDFE1; color: #5B3256; }
+  .sakura .palette-bar > :nth-child(2) { background: #E198B4; color: #fff; }
+  .sakura .palette-bar > :nth-child(3) { background: #C97A94; color: #fff; }
+  .sakura .palette-bar > :nth-child(4) { background: #5B3256; color: #fff; }
+  .sakura .palette-bar > :nth-child(5) { background: #FFF5F5; color: #8B6F87; }
+
+  .sakura .theme-body {
+    background: #FFF5F5;
+    color: #5B3256;
+  }
+  .sakura .sample-nav {
+    border-bottom: 1px solid #F0D0D5;
+    color: #8B6F87;
+  }
+  .sakura .sample-nav .active {
+    color: #C97A94;
+    border-bottom: 2px solid #E198B4;
+  }
+  .sakura .sample-card {
+    background: #FFFFFF;
+    border: 1px solid #F0D0D5;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(225,152,180,0.15);
+  }
+  .sakura .sample-card h3 {
+    color: #C97A94;
+    font-family: "Noto Serif JP", serif;
+  }
+  .sakura .sample-card p { color: #8B6F87; }
+  .sakura .btn-primary {
+    background: #E198B4; color: #fff; border-radius: 12px;
+  }
+  .sakura .btn-outline {
+    border: 1px solid #E198B4; color: #E198B4; border-radius: 12px;
+  }
+  .sakura .sample-table th {
+    background: #FFF0F1; color: #C97A94;
+    border-bottom: 2px solid #F0D0D5;
+  }
+  .sakura .sample-table td {
+    border-bottom: 1px solid #F0D0D5; color: #5B3256;
+  }
+  .sakura .sample-input {
+    border: 1px solid #F0D0D5; border-radius: 12px;
+    background: #fff; color: #5B3256;
+  }
+  .sakura .sample-input::placeholder { color: #C4A0B5; }
+  .sakura .btn-submit {
+    background: #E198B4; color: #fff; border-radius: 12px; border: none;
+    padding: 8px 20px; font-size: 12px; font-family: "Noto Sans JP", sans-serif;
+  }
+  .sakura .tag {
+    background: #FFF0F1; color: #C97A94; border-radius: 20px;
+  }
+  .sakura .var-list {
+    background: #FFF0F1; color: #8B6F87;
+  }
+
+  /* ========= 藍染テーマ ========= */
+  .aizome .theme-header {
+    background: linear-gradient(135deg, #1A2F33, #264348);
+    color: #C8D6E0;
+  }
+  .aizome .theme-name-ja { color: #fff; }
+  .aizome .palette-bar > :nth-child(1) { background: #264348; color: #C8D6E0; }
+  .aizome .palette-bar > :nth-child(2) { background: #3A6B73; color: #fff; }
+  .aizome .palette-bar > :nth-child(3) { background: #2B618F; color: #fff; }
+  .aizome .palette-bar > :nth-child(4) { background: #4A8ABF; color: #fff; }
+  .aizome .palette-bar > :nth-child(5) { background: #F0F4F8; color: #5A6D7E; }
+
+  .aizome .theme-body {
+    background: #F0F4F8;
+    color: #1A2A3A;
+  }
+  .aizome .sample-nav {
+    border-bottom: 1px solid #C8D6E0;
+    color: #5A6D7E;
+  }
+  .aizome .sample-nav .active {
+    color: #264348;
+    border-bottom: 2px solid #2B618F;
+  }
+  .aizome .sample-card {
+    background: #FFFFFF;
+    border: 1px solid #C8D6E0;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(38,67,72,0.12);
+  }
+  .aizome .sample-card h3 {
+    color: #264348;
+    font-family: "Noto Sans JP", sans-serif;
+  }
+  .aizome .sample-card p { color: #5A6D7E; }
+  .aizome .btn-primary {
+    background: #264348; color: #fff; border-radius: 6px;
+  }
+  .aizome .btn-outline {
+    border: 1px solid #264348; color: #264348; border-radius: 6px;
+  }
+  .aizome .sample-table th {
+    background: #264348; color: #fff;
+  }
+  .aizome .sample-table td {
+    border-bottom: 1px solid #C8D6E0; color: #1A2A3A;
+  }
+  .aizome .sample-input {
+    border: 1px solid #C8D6E0; border-radius: 6px;
+    background: #fff; color: #1A2A3A;
+  }
+  .aizome .sample-input::placeholder { color: #8AAEC0; }
+  .aizome .btn-submit {
+    background: #2B618F; color: #fff; border-radius: 6px; border: none;
+    padding: 8px 20px; font-size: 12px; font-family: "Noto Sans JP", sans-serif;
+  }
+  .aizome .tag {
+    background: #E0E8F0; color: #264348; border-radius: 4px;
+  }
+  .aizome .var-list {
+    background: #E0E8F0; color: #5A6D7E;
+  }
+
+  /* ========= 禅テーマ ========= */
+  .zen .theme-header {
+    background: linear-gradient(135deg, #5C5C5C, #7A7A7A);
+    color: #E0E0DE;
+  }
+  .zen .theme-name-ja { color: #fff; }
+  .zen .palette-bar > :nth-child(1) { background: #5C5C5C; color: #E0E0DE; }
+  .zen .palette-bar > :nth-child(2) { background: #7A7A7A; color: #fff; }
+  .zen .palette-bar > :nth-child(3) { background: #8DB360; color: #fff; }
+  .zen .palette-bar > :nth-child(4) { background: #6E8C48; color: #fff; }
+  .zen .palette-bar > :nth-child(5) { background: #FAFAF8; color: #888; }
+
+  .zen .theme-body {
+    background: #FAFAF8;
+    color: #333333;
+  }
+  .zen .sample-nav {
+    border-bottom: 1px solid #E0E0DE;
+    color: #888;
+  }
+  .zen .sample-nav .active {
+    color: #333;
+    border-bottom: 2px solid #8DB360;
+  }
+  .zen .sample-card {
+    background: #FFFFFF;
+    border: none;
+    border-bottom: 1px solid #E0E0DE;
+    border-radius: 2px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .zen .sample-card h3 {
+    color: #333;
+    font-family: "Noto Sans JP", sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+  }
+  .zen .sample-card p { color: #888; line-height: 2.0; }
+  .zen .btn-primary {
+    background: #5C5C5C; color: #FAFAF8; border-radius: 2px;
+  }
+  .zen .btn-outline {
+    border: 1px solid #C0C0BE; color: #5C5C5C; border-radius: 2px;
+  }
+  .zen .sample-table th {
+    background: transparent; color: #888;
+    border-bottom: 1px solid #E0E0DE;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-size: 10px;
+  }
+  .zen .sample-table td {
+    border-bottom: 1px solid #F0F0EE; color: #333;
+  }
+  .zen .sample-input {
+    border: none; border-bottom: 1px solid #E0E0DE; border-radius: 0;
+    background: transparent; color: #333;
+  }
+  .zen .sample-input::placeholder { color: #C0C0BE; }
+  .zen .btn-submit {
+    background: #8DB360; color: #fff; border-radius: 2px; border: none;
+    padding: 8px 20px; font-size: 12px; font-family: "Noto Sans JP", sans-serif;
+  }
+  .zen .tag {
+    background: transparent; color: #888;
+    border: 1px solid #E0E0DE; border-radius: 0;
+  }
+  .zen .var-list {
+    background: #F0F0EE; color: #888;
+  }
+
+  /* フッター */
+  .footer-info {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 11px;
+    color: #666;
+  }
+</style>
+</head>
+<body>
+
+<div class="page-title">和風テーマファクトリー — ビジュアルプレビュー</div>
+<p class="page-subtitle">Wa-Theme Factory — 桜 / 藍染 / 禅 並列比較</p>
+
+<div class="themes-row">
+
+  <!-- ===== 桜テーマ ===== -->
+  <div class="theme-col sakura">
+    <div class="theme-header">
+      <div class="theme-name-ja">桜</div>
+      <div class="theme-name-en">Sakura Theme</div>
+      <div class="theme-desc">春の桜をモチーフにした<br>柔らかく優美なテーマ</div>
+    </div>
+    <div class="palette-bar">
+      <div>#FEDFE1</div>
+      <div>#E198B4</div>
+      <div>#C97A94</div>
+      <div>#5B3256</div>
+      <div>#FFF5F5</div>
+    </div>
+    <div class="theme-body">
+      <div class="sample-nav">
+        <span class="active">ホーム</span>
+        <span>機能</span>
+        <span>料金</span>
+        <span>お問合せ</span>
+      </div>
+
+      <div class="sample-card">
+        <h3>桜花爛漫のデザイン</h3>
+        <p>淡いピンクを基調にした繊細なグラデーション。親しみやすく上品な印象を与えます。</p>
+        <div class="btn-row">
+          <span class="btn btn-primary">詳しく見る</span>
+          <span class="btn btn-outline">資料請求</span>
+        </div>
+      </div>
+
+      <table class="sample-table">
+        <tr><th>項目</th><th>内容</th></tr>
+        <tr><td>角丸</td><td>12px（やわらかい）</td></tr>
+        <tr><td>フォント</td><td>Noto Serif JP</td></tr>
+        <tr><td>トランジション</td><td>0.3s ease</td></tr>
+      </table>
+
+      <div class="sample-form">
+        <input class="sample-input" type="text" placeholder="メールアドレス" readonly>
+        <span class="btn-submit">送信</span>
+      </div>
+
+      <div class="tag-row">
+        <span class="tag">ブログ</span>
+        <span class="tag">春</span>
+        <span class="tag">女性向け</span>
+        <span class="tag">ポートフォリオ</span>
+      </div>
+
+      <div class="var-list">
+--wa-primary: #FEDFE1
+--wa-accent: #E198B4
+--wa-bg: #FFF5F5
+--wa-text: #5B3256
+--wa-radius: 12px
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 藍染テーマ ===== -->
+  <div class="theme-col aizome">
+    <div class="theme-header">
+      <div class="theme-name-ja">藍染</div>
+      <div class="theme-name-en">Aizome Theme</div>
+      <div class="theme-desc">伝統的な藍染をモチーフにした<br>信頼と誠実のテーマ</div>
+    </div>
+    <div class="palette-bar">
+      <div>#264348</div>
+      <div>#3A6B73</div>
+      <div>#2B618F</div>
+      <div>#4A8ABF</div>
+      <div>#F0F4F8</div>
+    </div>
+    <div class="theme-body">
+      <div class="sample-nav">
+        <span class="active">ホーム</span>
+        <span>機能</span>
+        <span>料金</span>
+        <span>お問合せ</span>
+      </div>
+
+      <div class="sample-card">
+        <h3>伝統が紡ぐ信頼感</h3>
+        <p>深いインディゴブルーを基調に、清潔感とプロフェッショナルな印象を演出します。</p>
+        <div class="btn-row">
+          <span class="btn btn-primary">詳しく見る</span>
+          <span class="btn btn-outline">資料請求</span>
+        </div>
+      </div>
+
+      <table class="sample-table">
+        <tr><th>項目</th><th>内容</th></tr>
+        <tr><td>角丸</td><td>6px（シャープ）</td></tr>
+        <tr><td>フォント</td><td>Noto Sans JP</td></tr>
+        <tr><td>トランジション</td><td>0.2s ease</td></tr>
+      </table>
+
+      <div class="sample-form">
+        <input class="sample-input" type="text" placeholder="メールアドレス" readonly>
+        <span class="btn-submit">送信</span>
+      </div>
+
+      <div class="tag-row">
+        <span class="tag">コーポレート</span>
+        <span class="tag">SaaS</span>
+        <span class="tag">ビジネス</span>
+        <span class="tag">金融</span>
+      </div>
+
+      <div class="var-list">
+--wa-primary: #264348
+--wa-accent: #2B618F
+--wa-bg: #F0F4F8
+--wa-text: #1A2A3A
+--wa-radius: 6px
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 禅テーマ ===== -->
+  <div class="theme-col zen">
+    <div class="theme-header">
+      <div class="theme-name-ja">禅</div>
+      <div class="theme-name-en">Zen Theme</div>
+      <div class="theme-desc">枯山水庭園をモチーフにした<br>ミニマリストテーマ</div>
+    </div>
+    <div class="palette-bar">
+      <div>#5C5C5C</div>
+      <div>#7A7A7A</div>
+      <div>#8DB360</div>
+      <div>#6E8C48</div>
+      <div>#FAFAF8</div>
+    </div>
+    <div class="theme-body">
+      <div class="sample-nav">
+        <span class="active">ホーム</span>
+        <span>機能</span>
+        <span>料金</span>
+        <span>お問合せ</span>
+      </div>
+
+      <div class="sample-card">
+        <h3>静寂の中の美</h3>
+        <p>石のグレーと苔の緑を基調に、最大限の余白を活かした静謐な空間を表現します。</p>
+        <div class="btn-row">
+          <span class="btn btn-primary">詳しく見る</span>
+          <span class="btn btn-outline">資料請求</span>
+        </div>
+      </div>
+
+      <table class="sample-table">
+        <tr><th>項目</th><th>内容</th></tr>
+        <tr><td>角丸</td><td>2px（ミニマル）</td></tr>
+        <tr><td>フォント</td><td>Noto Sans JP 300</td></tr>
+        <tr><td>トランジション</td><td>0.5s ease</td></tr>
+      </table>
+
+      <div class="sample-form">
+        <input class="sample-input" type="text" placeholder="メールアドレス" readonly>
+        <span class="btn-submit">送信</span>
+      </div>
+
+      <div class="tag-row">
+        <span class="tag">士業</span>
+        <span class="tag">瞑想</span>
+        <span class="tag">ポートフォリオ</span>
+        <span class="tag">ミニマル</span>
+      </div>
+
+      <div class="var-list">
+--wa-primary: #5C5C5C
+--wa-accent: #8DB360
+--wa-bg: #FAFAF8
+--wa-text: #333333
+--wa-radius: 2px
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<p class="footer-info">wa-theme-factory — 和風テーマファクトリー 10プリセット中3テーマのプレビュー</p>
+
+</body>
+</html>

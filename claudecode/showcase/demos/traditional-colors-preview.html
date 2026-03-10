@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本の伝統色パレット</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "游ゴシック", "Yu Gothic", "Hiragino Sans", "Meiryo", sans-serif;
+    background: #F5F0E8;
+    color: #343434;
+    padding: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  h1 {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 8px;
+    letter-spacing: 0.1em;
+  }
+  .subtitle {
+    text-align: center;
+    font-size: 14px;
+    color: #9B9B9B;
+    margin-bottom: 40px;
+  }
+  .category {
+    margin-bottom: 36px;
+  }
+  .category-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 16px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #343434;
+    display: inline-block;
+  }
+  .color-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  .color-card {
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .color-swatch {
+    height: 80px;
+    width: 100%;
+  }
+  .color-info {
+    padding: 12px;
+  }
+  .color-name {
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 2px;
+  }
+  .color-reading {
+    font-size: 12px;
+    color: #9B9B9B;
+    margin-bottom: 6px;
+  }
+  .color-hex {
+    font-size: 13px;
+    font-family: "Consolas", "Monaco", monospace;
+    color: #666;
+    margin-bottom: 4px;
+  }
+  .color-desc {
+    font-size: 11px;
+    color: #888;
+    line-height: 1.5;
+  }
+  .combos {
+    margin-bottom: 36px;
+  }
+  .combo-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 16px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #343434;
+    display: inline-block;
+  }
+  .combo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 16px;
+  }
+  .combo-card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .combo-name {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+  }
+  .combo-swatches {
+    display: flex;
+    gap: 0;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    overflow: hidden;
+    height: 40px;
+  }
+  .combo-swatches > div {
+    flex: 1;
+  }
+  .combo-desc {
+    font-size: 12px;
+    color: #888;
+  }
+  .seasons {
+    margin-bottom: 36px;
+  }
+  .season-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .season-card {
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .season-header {
+    padding: 12px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 15px;
+    color: #fff;
+  }
+  .season-swatches {
+    display: flex;
+    height: 30px;
+  }
+  .season-swatches > div { flex: 1; }
+  .season-roles {
+    padding: 10px 12px;
+    font-size: 11px;
+    line-height: 1.8;
+    color: #666;
+  }
+  .season-roles span {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+</style>
+</head>
+<body>
+
+<h1>日本の伝統色パレット</h1>
+<p class="subtitle">Japanese Traditional Color Palette — 総合リファレンス</p>
+
+<!-- 赤系 -->
+<div class="category">
+  <div class="category-title">赤系（あかけい）</div>
+  <div class="color-grid">
+    <div class="color-card">
+      <div class="color-swatch" style="background:#B7282E"></div>
+      <div class="color-info">
+        <div class="color-name">茜色</div>
+        <div class="color-reading">あかねいろ</div>
+        <div class="color-hex">#B7282E</div>
+        <div class="color-desc">茜草の根から染めた色。魔除け・生命力の象徴</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#EB6101"></div>
+      <div class="color-info">
+        <div class="color-name">朱色</div>
+        <div class="color-reading">しゅいろ</div>
+        <div class="color-hex">#EB6101</div>
+        <div class="color-desc">鳥居や漆器に使われる日本を代表する赤</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#D7003A"></div>
+      <div class="color-info">
+        <div class="color-name">紅色</div>
+        <div class="color-reading">べにいろ</div>
+        <div class="color-hex">#D7003A</div>
+        <div class="color-desc">紅花から抽出した高貴な赤。華やかさと情熱</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#FEDFE1"></div>
+      <div class="color-info">
+        <div class="color-name">桜色</div>
+        <div class="color-reading">さくらいろ</div>
+        <div class="color-hex">#FEDFE1</div>
+        <div class="color-desc">桜の花びらの淡いピンク。日本の春の象徴</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#F5A78B"></div>
+      <div class="color-info">
+        <div class="color-name">珊瑚色</div>
+        <div class="color-reading">さんごいろ</div>
+        <div class="color-hex">#F5A78B</div>
+        <div class="color-desc">珊瑚の温かみのあるオレンジピンク</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 青系 -->
+<div class="category">
+  <div class="category-title">青系（あおけい）</div>
+  <div class="color-grid">
+    <div class="color-card">
+      <div class="color-swatch" style="background:#264348"></div>
+      <div class="color-info">
+        <div class="color-name">藍色</div>
+        <div class="color-reading">あいいろ</div>
+        <div class="color-hex">#264348</div>
+        <div class="color-desc">ジャパンブルーとして世界に知られる藍染の深い青</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#4C6CB3"></div>
+      <div class="color-info">
+        <div class="color-name">群青色</div>
+        <div class="color-reading">ぐんじょういろ</div>
+        <div class="color-hex">#4C6CB3</div>
+        <div class="color-desc">岩絵具から作られた鮮やかな青。日本画の定番色</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#00A3AF"></div>
+      <div class="color-info">
+        <div class="color-name">浅葱色</div>
+        <div class="color-reading">あさぎいろ</div>
+        <div class="color-hex">#00A3AF</div>
+        <div class="color-desc">新選組の羽織の色。清涼感と凛とした印象</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#2B618F"></div>
+      <div class="color-info">
+        <div class="color-name">縹色</div>
+        <div class="color-reading">はなだいろ</div>
+        <div class="color-hex">#2B618F</div>
+        <div class="color-desc">古代から愛された青。空と海の中間色</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#BCD8E8"></div>
+      <div class="color-info">
+        <div class="color-name">水色</div>
+        <div class="color-reading">みずいろ</div>
+        <div class="color-hex">#BCD8E8</div>
+        <div class="color-desc">水を思わせる淡い青。清らかさと透明感</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 緑系 -->
+<div class="category">
+  <div class="category-title">緑系（みどりけい）</div>
+  <div class="color-grid">
+    <div class="color-card">
+      <div class="color-swatch" style="background:#B9D08B"></div>
+      <div class="color-info">
+        <div class="color-name">若草色</div>
+        <div class="color-reading">わかくさいろ</div>
+        <div class="color-hex">#B9D08B</div>
+        <div class="color-desc">春に芽吹く若草の色。新生・成長の象徴</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#C5C56A"></div>
+      <div class="color-info">
+        <div class="color-name">抹茶色</div>
+        <div class="color-reading">まっちゃいろ</div>
+        <div class="color-hex">#C5C56A</div>
+        <div class="color-desc">抹茶の深い黄緑。和の落ち着きと渋さ</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#928C36"></div>
+      <div class="color-info">
+        <div class="color-name">鶯色</div>
+        <div class="color-reading">うぐいすいろ</div>
+        <div class="color-hex">#928C36</div>
+        <div class="color-desc">鶯の羽根の色。早春のめでたさ</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#3B7960"></div>
+      <div class="color-info">
+        <div class="color-name">松葉色</div>
+        <div class="color-reading">まつばいろ</div>
+        <div class="color-hex">#3B7960</div>
+        <div class="color-desc">常緑の松の葉。長寿・不変の象徴</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#38B48B"></div>
+      <div class="color-info">
+        <div class="color-name">翠色</div>
+        <div class="color-reading">みどりいろ</div>
+        <div class="color-hex">#38B48B</div>
+        <div class="color-desc">翡翠のような深い緑。宝石の輝き</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 黄系 -->
+<div class="category">
+  <div class="category-title">黄系（きけい）</div>
+  <div class="color-grid">
+    <div class="color-card">
+      <div class="color-swatch" style="background:#F8B500"></div>
+      <div class="color-info">
+        <div class="color-name">山吹色</div>
+        <div class="color-reading">やまぶきいろ</div>
+        <div class="color-hex">#F8B500</div>
+        <div class="color-desc">山吹の花の鮮やかな黄色。金運・豊穣</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#C4972A"></div>
+      <div class="color-info">
+        <div class="color-name">金茶色</div>
+        <div class="color-reading">きんちゃいろ</div>
+        <div class="color-hex">#C4972A</div>
+        <div class="color-desc">金と茶を合わせた上品な黄色。高級感と温かみ</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#FFD54F"></div>
+      <div class="color-info">
+        <div class="color-name">卵色</div>
+        <div class="color-reading">たまごいろ</div>
+        <div class="color-hex">#FFD54F</div>
+        <div class="color-desc">卵の黄身のような温かい黄色。朗らかさ</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#D6C6AF"></div>
+      <div class="color-info">
+        <div class="color-name">亜麻色</div>
+        <div class="color-reading">あまいろ</div>
+        <div class="color-hex">#D6C6AF</div>
+        <div class="color-desc">亜麻の繊維の色。ナチュラルで落ち着いた印象</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 紫系 -->
+<div class="category">
+  <div class="category-title">紫系（むらさきけい）</div>
+  <div class="color-grid">
+    <div class="color-card">
+      <div class="color-swatch" style="background:#BAA5C8"></div>
+      <div class="color-info">
+        <div class="color-name">藤色</div>
+        <div class="color-reading">ふじいろ</div>
+        <div class="color-hex">#BAA5C8</div>
+        <div class="color-desc">藤の花の淡い紫。上品さと優雅さ</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#745399"></div>
+      <div class="color-info">
+        <div class="color-name">江戸紫</div>
+        <div class="color-reading">えどむらさき</div>
+        <div class="color-hex">#745399</div>
+        <div class="color-desc">江戸時代に流行した紫。粋で洗練された印象</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#674598"></div>
+      <div class="color-info">
+        <div class="color-name">菖蒲色</div>
+        <div class="color-reading">あやめいろ</div>
+        <div class="color-hex">#674598</div>
+        <div class="color-desc">菖蒲の花の濃い紫。高貴さと神秘性</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#5654A2"></div>
+      <div class="color-info">
+        <div class="color-name">桔梗色</div>
+        <div class="color-reading">ききょういろ</div>
+        <div class="color-hex">#5654A2</div>
+        <div class="color-desc">秋の七草・桔梗の青紫。静謐さと品格</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 無彩色系 -->
+<div class="category">
+  <div class="category-title">無彩色系（むさいしょくけい）</div>
+  <div class="color-grid">
+    <div class="color-card">
+      <div class="color-swatch" style="background:#343434"></div>
+      <div class="color-info">
+        <div class="color-name">墨色</div>
+        <div class="color-reading">すみいろ</div>
+        <div class="color-hex">#343434</div>
+        <div class="color-desc">墨の色。書道・水墨画の深み</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#9B9B9B"></div>
+      <div class="color-info">
+        <div class="color-name">銀鼠</div>
+        <div class="color-reading">ぎんねず</div>
+        <div class="color-hex">#9B9B9B</div>
+        <div class="color-desc">銀色がかった鼠色。上品なグレー</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#D9D9D9"></div>
+      <div class="color-info">
+        <div class="color-name">白鼠</div>
+        <div class="color-reading">しろねず</div>
+        <div class="color-hex">#D9D9D9</div>
+        <div class="color-desc">白に近い鼠色。控えめで上品</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#F5F0E8"></div>
+      <div class="color-info">
+        <div class="color-name">生成り</div>
+        <div class="color-reading">きなり</div>
+        <div class="color-hex">#F5F0E8</div>
+        <div class="color-desc">漂白していない布の自然な色。温かみのある白</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 金属色 -->
+<div class="category">
+  <div class="category-title">金属色（きんぞくしょく）</div>
+  <div class="color-grid">
+    <div class="color-card">
+      <div class="color-swatch" style="background:linear-gradient(135deg, #C9A84C 0%, #E8D48B 50%, #C9A84C 100%)"></div>
+      <div class="color-info">
+        <div class="color-name">金色</div>
+        <div class="color-reading">きんいろ</div>
+        <div class="color-hex">#C9A84C</div>
+        <div class="color-desc">黄金。最高の価値・豊かさの象徴</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:linear-gradient(135deg, #C0C0C0 0%, #E8E8E8 50%, #C0C0C0 100%)"></div>
+      <div class="color-info">
+        <div class="color-name">銀色</div>
+        <div class="color-reading">ぎんいろ</div>
+        <div class="color-hex">#C0C0C0</div>
+        <div class="color-desc">銀。清廉・洗練の象徴</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:linear-gradient(135deg, #AA6C39 0%, #D4965A 50%, #AA6C39 100%)"></div>
+      <div class="color-info">
+        <div class="color-name">銅色</div>
+        <div class="color-reading">あかがねいろ</div>
+        <div class="color-hex">#AA6C39</div>
+        <div class="color-desc">銅。温かみのある金属色</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 相性の良い組み合わせ -->
+<div class="combos">
+  <div class="combo-title">相性の良い組み合わせ</div>
+  <div class="combo-grid">
+    <div class="combo-card">
+      <div class="combo-name">ビジネス・コーポレート</div>
+      <div class="combo-swatches">
+        <div style="background:#264348"></div>
+        <div style="background:#C9A84C"></div>
+        <div style="background:#F5F0E8"></div>
+      </div>
+      <div class="combo-desc">藍色 + 金色 + 生成り → 信頼感と高級感。金融・コンサルティング向け</div>
+    </div>
+    <div class="combo-card">
+      <div class="combo-name">和モダン</div>
+      <div class="combo-swatches">
+        <div style="background:#B7282E"></div>
+        <div style="background:#343434"></div>
+        <div style="background:#F5F0E8"></div>
+      </div>
+      <div class="combo-desc">茜色 + 墨色 + 生成り → 伝統と現代の融合。飲食・ホテル向け</div>
+    </div>
+    <div class="combo-card">
+      <div class="combo-name">ナチュラル・オーガニック</div>
+      <div class="combo-swatches">
+        <div style="background:#3B7960"></div>
+        <div style="background:#D6C6AF"></div>
+        <div style="background:#F5F0E8"></div>
+      </div>
+      <div class="combo-desc">松葉色 + 亜麻色 + 生成り → 自然の温かみ。食品・ヘルスケア向け</div>
+    </div>
+    <div class="combo-card">
+      <div class="combo-name">エレガント・フェミニン</div>
+      <div class="combo-swatches">
+        <div style="background:#FEDFE1"></div>
+        <div style="background:#BAA5C8"></div>
+        <div style="background:#C9A84C"></div>
+      </div>
+      <div class="combo-desc">桜色 + 藤色 + 金色 → 優美で華やか。コスメ・ブライダル向け</div>
+    </div>
+    <div class="combo-card">
+      <div class="combo-name">テクノロジー・先進</div>
+      <div class="combo-swatches">
+        <div style="background:#4C6CB3"></div>
+        <div style="background:#00A3AF"></div>
+        <div style="background:#D9D9D9"></div>
+      </div>
+      <div class="combo-desc">群青色 + 浅葱色 + 白鼠 → クリーンで先進的。IT・SaaS向け</div>
+    </div>
+    <div class="combo-card">
+      <div class="combo-name">和の重厚感</div>
+      <div class="combo-swatches">
+        <div style="background:#745399"></div>
+        <div style="background:#C4972A"></div>
+        <div style="background:#343434"></div>
+      </div>
+      <div class="combo-desc">江戸紫 + 金茶色 + 墨色 → 格式と重厚さ。伝統芸能・高級旅館向け</div>
+    </div>
+  </div>
+</div>
+
+<!-- 四季の配色 -->
+<div class="seasons">
+  <div class="combo-title">四季の配色</div>
+  <div class="season-grid">
+    <div class="season-card">
+      <div class="season-header" style="background:linear-gradient(135deg, #FEDFE1, #BAA5C8)">春 — 生命の息吹</div>
+      <div class="season-swatches">
+        <div style="background:#FEDFE1"></div>
+        <div style="background:#B9D08B"></div>
+        <div style="background:#BAA5C8"></div>
+        <div style="background:#343434"></div>
+        <div style="background:#F5F0E8"></div>
+      </div>
+      <div class="season-roles">
+        <span style="background:#FEDFE1"></span>桜色<br>
+        <span style="background:#B9D08B"></span>若草色<br>
+        <span style="background:#BAA5C8"></span>藤色<br>
+        <span style="background:#343434"></span>墨色<br>
+        <span style="background:#F5F0E8;border:1px solid #ddd"></span>生成り
+      </div>
+    </div>
+    <div class="season-card">
+      <div class="season-header" style="background:linear-gradient(135deg, #00A3AF, #BCD8E8)">夏 — 清涼と躍動</div>
+      <div class="season-swatches">
+        <div style="background:#00A3AF"></div>
+        <div style="background:#EB6101"></div>
+        <div style="background:#BCD8E8"></div>
+        <div style="background:#264348"></div>
+        <div style="background:#FAFCFF"></div>
+      </div>
+      <div class="season-roles">
+        <span style="background:#00A3AF"></span>浅葱色<br>
+        <span style="background:#EB6101"></span>朱色<br>
+        <span style="background:#BCD8E8"></span>水色<br>
+        <span style="background:#264348"></span>藍色<br>
+        <span style="background:#FAFCFF;border:1px solid #ddd"></span>白
+      </div>
+    </div>
+    <div class="season-card">
+      <div class="season-header" style="background:linear-gradient(135deg, #B7282E, #F8B500)">秋 — 実りと情趣</div>
+      <div class="season-swatches">
+        <div style="background:#B7282E"></div>
+        <div style="background:#F8B500"></div>
+        <div style="background:#928C36"></div>
+        <div style="background:#343434"></div>
+        <div style="background:#D6C6AF"></div>
+      </div>
+      <div class="season-roles">
+        <span style="background:#B7282E"></span>茜色<br>
+        <span style="background:#F8B500"></span>山吹色<br>
+        <span style="background:#928C36"></span>鶯色<br>
+        <span style="background:#343434"></span>墨色<br>
+        <span style="background:#D6C6AF"></span>亜麻色
+      </div>
+    </div>
+    <div class="season-card">
+      <div class="season-header" style="background:linear-gradient(135deg, #264348, #C0C0C0)">冬 — 静寂と凛</div>
+      <div class="season-swatches">
+        <div style="background:#264348"></div>
+        <div style="background:#C0C0C0"></div>
+        <div style="background:#D9D9D9"></div>
+        <div style="background:#343434"></div>
+        <div style="background:#FAFCFF"></div>
+      </div>
+      <div class="season-roles">
+        <span style="background:#264348"></span>藍色<br>
+        <span style="background:#C0C0C0"></span>銀色<br>
+        <span style="background:#D9D9D9"></span>白鼠<br>
+        <span style="background:#343434"></span>墨色<br>
+        <span style="background:#FAFCFF;border:1px solid #ddd"></span>白
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

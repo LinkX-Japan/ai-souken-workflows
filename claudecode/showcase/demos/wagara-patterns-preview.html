@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>和柄パターン — 市松・青海波・麻の葉</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Noto Sans JP", sans-serif;
+    background: #1a1a1a;
+    color: #fff;
+    padding: 32px;
+  }
+  .page-title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+  }
+  .page-subtitle {
+    text-align: center;
+    font-size: 13px;
+    color: #999;
+    margin-bottom: 32px;
+  }
+  .patterns-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1400px;
+    margin: 0 auto 32px;
+  }
+  .pattern-col {
+    background: #F5F0E8;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+  }
+  .pattern-header {
+    padding: 20px 24px 16px;
+    text-align: center;
+  }
+  .pattern-name-ja {
+    font-family: "Noto Serif JP", serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #343434;
+    margin-bottom: 2px;
+  }
+  .pattern-name-reading {
+    font-size: 12px;
+    color: #9B9B9B;
+    letter-spacing: 0.15em;
+    margin-bottom: 8px;
+  }
+  .pattern-desc {
+    font-size: 12px;
+    color: #666;
+    line-height: 1.7;
+  }
+  .canvas-wrapper {
+    padding: 0 24px;
+    display: flex;
+    justify-content: center;
+  }
+  canvas {
+    border-radius: 8px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  }
+  .pattern-info {
+    padding: 16px 24px 20px;
+  }
+  .info-table {
+    width: 100%;
+    font-size: 12px;
+    border-collapse: collapse;
+  }
+  .info-table td {
+    padding: 5px 0;
+    color: #666;
+    border-bottom: 1px solid #E8E4DC;
+  }
+  .info-table td:first-child {
+    font-weight: 600;
+    color: #343434;
+    width: 80px;
+  }
+  .color-dots {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .color-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,0,0,0.1);
+  }
+  .color-label {
+    font-size: 10px;
+    font-family: Consolas, monospace;
+    color: #999;
+  }
+  .footer-info {
+    text-align: center;
+    font-size: 11px;
+    color: #666;
+  }
+</style>
+</head>
+<body>
+
+<div class="page-title">和柄パターン生成</div>
+<p class="page-subtitle">Wagara Pattern Generator — 市松 / 青海波 / 麻の葉</p>
+
+<div class="patterns-row">
+
+  <!-- ===== 市松模様 ===== -->
+  <div class="pattern-col">
+    <div class="pattern-header">
+      <div class="pattern-name-ja">市松</div>
+      <div class="pattern-name-reading">いちまつもよう — Ichimatsu</div>
+      <div class="pattern-desc">二色の正方形を交互に並べた格子模様。<br>繁栄の象徴として着物や工芸品に広く使われる。</div>
+    </div>
+    <div class="canvas-wrapper">
+      <canvas id="ichimatsu" width="380" height="380"></canvas>
+    </div>
+    <div class="pattern-info">
+      <table class="info-table">
+        <tr><td>基本図形</td><td>正方形</td></tr>
+        <tr><td>配置規則</td><td>(x + y) % 2 による交互配色</td></tr>
+        <tr><td>使用色</td><td>
+          <div class="color-dots">
+            <span class="color-dot" style="background:#264348"></span>
+            <span class="color-label">#264348 藍色</span>
+            <span class="color-dot" style="background:#C9A84C;margin-left:8px"></span>
+            <span class="color-label">#C9A84C 金色</span>
+          </div>
+        </td></tr>
+        <tr><td>用途</td><td>着物・帯・タイル・ブランディング</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ===== 青海波 ===== -->
+  <div class="pattern-col">
+    <div class="pattern-header">
+      <div class="pattern-name-ja">青海波</div>
+      <div class="pattern-name-reading">せいがいは — Seigaiha</div>
+      <div class="pattern-desc">同心円の波紋を重ねた吉祥文様。<br>穏やかな海と永遠の平安を願う意匠。</div>
+    </div>
+    <div class="canvas-wrapper">
+      <canvas id="seigaiha" width="380" height="380"></canvas>
+    </div>
+    <div class="pattern-info">
+      <table class="info-table">
+        <tr><td>基本図形</td><td>同心半円（3〜4層）</td></tr>
+        <tr><td>配置規則</td><td>半径ずらしのレンガ配置</td></tr>
+        <tr><td>使用色</td><td>
+          <div class="color-dots">
+            <span class="color-dot" style="background:#264348"></span>
+            <span class="color-label">#264348</span>
+            <span class="color-dot" style="background:#2B618F;margin-left:4px"></span>
+            <span class="color-label">#2B618F</span>
+            <span class="color-dot" style="background:#4C6CB3;margin-left:4px"></span>
+            <span class="color-label">#4C6CB3</span>
+          </div>
+        </td></tr>
+        <tr><td>用途</td><td>着物・陶磁器・包装・Webパターン</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ===== 麻の葉 ===== -->
+  <div class="pattern-col">
+    <div class="pattern-header">
+      <div class="pattern-name-ja">麻の葉</div>
+      <div class="pattern-name-reading">あさのは — Asanoha</div>
+      <div class="pattern-desc">正六角形に放射線を加えた幾何学紋様。<br>麻の成長にちなみ、健やかな成長を祈る。</div>
+    </div>
+    <div class="canvas-wrapper">
+      <canvas id="asanoha" width="380" height="380"></canvas>
+    </div>
+    <div class="pattern-info">
+      <table class="info-table">
+        <tr><td>基本図形</td><td>正六角形 + 放射線 + 中線</td></tr>
+        <tr><td>配置規則</td><td>六角形タイリング</td></tr>
+        <tr><td>使用色</td><td>
+          <div class="color-dots">
+            <span class="color-dot" style="background:#B7282E"></span>
+            <span class="color-label">#B7282E 茜色</span>
+            <span class="color-dot" style="background:#F5F0E8;margin-left:8px"></span>
+            <span class="color-label">#F5F0E8 生成り</span>
+          </div>
+        </td></tr>
+        <tr><td>用途</td><td>着物・産着・組子細工・テキスタイル</td></tr>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<p class="footer-info">algorithmic-art-jp — 和柄パターン生成スキル / Canvas API で描画</p>
+
+<script>
+// ====================================================
+// 市松模様（Ichimatsu）
+// ====================================================
+(function() {
+  const canvas = document.getElementById('ichimatsu');
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width, h = canvas.height;
+  const cellSize = 38;
+  const cols = Math.ceil(w / cellSize);
+  const rows = Math.ceil(h / cellSize);
+  const color1 = '#264348'; // 藍色
+  const color2 = '#C9A84C'; // 金色
+
+  // 背景
+  ctx.fillStyle = '#F5F0E8';
+  ctx.fillRect(0, 0, w, h);
+
+  for (let y = 0; y < rows; y++) {
+    for (let x = 0; x < cols; x++) {
+      ctx.fillStyle = (x + y) % 2 === 0 ? color1 : color2;
+      // 少し余白をつけてタイル感を出す
+      const gap = 1;
+      ctx.fillRect(
+        x * cellSize + gap,
+        y * cellSize + gap,
+        cellSize - gap * 2,
+        cellSize - gap * 2
+      );
+    }
+  }
+})();
+
+// ====================================================
+// 青海波（Seigaiha）
+// ====================================================
+(function() {
+  const canvas = document.getElementById('seigaiha');
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width, h = canvas.height;
+
+  // 背景
+  ctx.fillStyle = '#F0F4F8';
+  ctx.fillRect(0, 0, w, h);
+
+  const radius = 36;
+  const layers = 4;
+  const colors = [
+    '#264348',  // 最外層 — 藍色
+    '#2B618F',  // 縹色
+    '#4C6CB3',  // 群青色
+    '#BCD8E8',  // 水色（最内層）
+  ];
+  const fillColors = [
+    '#1A2F33',
+    '#264348',
+    '#2B618F',
+    '#E8EEF4',
+  ];
+
+  const rowHeight = radius * 0.75;
+  const rows = Math.ceil(h / rowHeight) + 2;
+  const cols = Math.ceil(w / (radius * 2)) + 2;
+
+  for (let row = -1; row < rows; row++) {
+    for (let col = -1; col < cols; col++) {
+      const offsetX = (row % 2 === 0) ? 0 : radius;
+      const cx = col * radius * 2 + offsetX;
+      const cy = row * rowHeight;
+
+      // 同心半円を外側から描画（塗りつぶし）
+      for (let i = 0; i < layers; i++) {
+        const r = radius * (1 - i * 0.22);
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, Math.PI, 0, false);
+        ctx.closePath();
+        ctx.fillStyle = fillColors[i];
+        ctx.fill();
+
+        // ストローク
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, Math.PI, 0, false);
+        ctx.strokeStyle = colors[i];
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      }
+    }
+  }
+})();
+
+// ====================================================
+// 麻の葉（Asanoha）
+// ====================================================
+(function() {
+  const canvas = document.getElementById('asanoha');
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width, h = canvas.height;
+
+  // 背景
+  ctx.fillStyle = '#F5F0E8';
+  ctx.fillRect(0, 0, w, h);
+
+  const size = 40; // 六角形の外接円半径
+  const lineColor = '#B7282E'; // 茜色
+  const lineWidth = 1.2;
+
+  ctx.strokeStyle = lineColor;
+  ctx.lineWidth = lineWidth;
+  ctx.lineCap = 'round';
+
+  function midpoint(a, b) {
+    return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+  }
+
+  function drawLine(x1, y1, x2, y2) {
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+  }
+
+  function drawAsanohaUnit(cx, cy) {
+    const angles = [0, 60, 120, 180, 240, 300];
+    const vertices = angles.map(a => ({
+      x: cx + size * Math.cos(a * Math.PI / 180),
+      y: cy + size * Math.sin(a * Math.PI / 180)
+    }));
+
+    // 外枠の六角形
+    ctx.beginPath();
+    ctx.moveTo(vertices[0].x, vertices[0].y);
+    for (let i = 1; i < 6; i++) {
+      ctx.lineTo(vertices[i].x, vertices[i].y);
+    }
+    ctx.closePath();
+    ctx.stroke();
+
+    // 中心から各頂点への放射線
+    for (let i = 0; i < 6; i++) {
+      drawLine(cx, cy, vertices[i].x, vertices[i].y);
+    }
+
+    // 各辺の中点から中心への線、中点から隣接頂点への線
+    for (let i = 0; i < 6; i++) {
+      const mid = midpoint(vertices[i], vertices[(i + 1) % 6]);
+      drawLine(cx, cy, mid.x, mid.y);
+      drawLine(mid.x, mid.y, vertices[i].x, vertices[i].y);
+      drawLine(mid.x, mid.y, vertices[(i + 1) % 6].x, vertices[(i + 1) % 6].y);
+    }
+  }
+
+  // 六角形タイリング
+  const hexW = size * Math.sqrt(3); // 六角形の幅
+  const hexH = size * 2;            // 六角形の高さ
+  const rowH = hexH * 0.75;
+
+  const cols = Math.ceil(w / hexW) + 2;
+  const rows = Math.ceil(h / rowH) + 2;
+
+  for (let row = -1; row < rows; row++) {
+    for (let col = -1; col < cols; col++) {
+      const offsetX = (row % 2 === 0) ? 0 : hexW / 2;
+      const cx = col * hexW + offsetX;
+      const cy = row * rowH;
+      drawAsanohaUnit(cx, cy);
+    }
+  }
+})();
+</script>
+
+</body>
+</html>
