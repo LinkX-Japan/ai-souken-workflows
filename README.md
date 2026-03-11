@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://ai-souken.com/">
-    <img src="https://ai-souken.com/logo.png" alt="AI総合研究所" width="200">
+    <img src="assets/logo.png" alt="AI総合研究所" width="200">
   </a>
 </p>
 
@@ -19,7 +19,7 @@
 
 ## AI総合研究所について
 
-[AI総合研究所](https://ai-souken.com/) は、企業のAI導入・DX推進を支援するプロフェッショナル集団です。本リポジトリでは、日々の業務で培ったAI活用ノウハウをオープンソースとして公開しています。
+[AI総合研究所](https://ai-souken.com/) は、企業のAI導入・DX推進を支援するAIスタートアップです。本リポジトリでは、日々の業務で培ったAI活用ノウハウをオープンソースとして公開しています。
 
 > **商用利用をご検討の方へ**: 本リポジトリは非商用ライセンス（CC BY-NC 4.0）で公開しています。商用利用をご希望の場合は [AI総合研究所](https://ai-souken.com/) までお問い合わせください。
 
